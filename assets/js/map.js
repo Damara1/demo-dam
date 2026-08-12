@@ -11,7 +11,7 @@ async function initMapMonitor() {
   const layer = L.layerGroup().addTo(map);
 
   async function load() {
-    const res = await fetch('/api/map_data.php', { credentials: 'same-origin' });
+    const res = await fetch((window.APP_BASE || '') + '/api/map_data.php', { credentials: 'same-origin' });
     if (!res.ok) return;
     const data = await res.json();
     layer.clearLayers();

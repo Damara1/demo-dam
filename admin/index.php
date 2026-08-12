@@ -57,8 +57,8 @@ require __DIR__ . '/../includes/header.php';
         <p class="page-sub"><?= e($election['title'] ?? 'No active election') ?> · live monitoring</p>
     </div>
     <div class="actions">
-        <a class="btn btn-ghost" href="/admin/map.php">Open Map</a>
-        <a class="btn btn-primary" href="/admin/collation.php">Final Collation</a>
+        <a class="btn btn-ghost" href="<?= e(url('/admin/map.php')) ?>">Open Map</a>
+        <a class="btn btn-primary" href="<?= e(url('/admin/collation.php')) ?>">Final Collation</a>
     </div>
 </div>
 
@@ -109,7 +109,7 @@ require __DIR__ . '/../includes/header.php';
     <section class="panel">
         <div class="panel-head">
             <h2 class="section-title">Live Feed</h2>
-            <a href="/admin/results.php">View all</a>
+            <a href="<?= e(url('/admin/results.php')) ?>">View all</a>
         </div>
         <div class="feed-list" id="liveFeed">
             <?php foreach ($recent as $item): ?>

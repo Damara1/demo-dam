@@ -49,7 +49,7 @@ require __DIR__ . '/includes/header.php';
             <button class="btn btn-primary btn-block" type="submit">Login</button>
         </form>
         <p class="muted" style="margin-top:1rem">Demo: <code>admin@election.gov</code> / <code>amina@agent.gov</code> · password <code>password123</code></p>
-        <p><a href="/register.php">Need an agent account?</a></p>
+        <p><a href="<?= e(url('/register.php')) ?>">Need an agent account?</a></p>
     </div>
 </div>
 <?php require __DIR__ . '/includes/footer.php'; ?>

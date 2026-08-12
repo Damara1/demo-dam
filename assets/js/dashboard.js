@@ -1,6 +1,6 @@
 async function refreshDashboard() {
   try {
-    const res = await fetch('/api/stats.php', { credentials: 'same-origin' });
+    const res = await fetch((window.APP_BASE || '') + '/api/stats.php', { credentials: 'same-origin' });
     if (!res.ok) return;
     const data = await res.json();
 

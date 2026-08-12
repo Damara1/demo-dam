@@ -38,9 +38,9 @@ require __DIR__ . '/../includes/header.php';
         <p class="page-sub">Welcome, <?= e($user['full_name']) ?></p>
     </div>
     <?php if (!$existing): ?>
-        <a class="btn btn-primary" href="/agent/upload_result.php">Upload Result</a>
+        <a class="btn btn-primary" href="<?= e(url('/agent/upload_result.php')) ?>">Upload Result</a>
     <?php else: ?>
-        <a class="btn btn-ghost" href="/agent/my_results.php">View Submission</a>
+        <a class="btn btn-ghost" href="<?= e(url('/agent/my_results.php')) ?>">View Submission</a>
     <?php endif; ?>
 </div>
 

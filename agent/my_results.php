@@ -20,7 +20,7 @@ require __DIR__ . '/../includes/header.php';
         <h1 class="page-title">My Submissions</h1>
         <p class="page-sub">History of results you have filed, with exact submission timestamps.</p>
     </div>
-    <a class="btn btn-primary" href="/agent/upload_result.php">New Upload</a>
+    <a class="btn btn-primary" href="<?= e(url('/agent/upload_result.php')) ?>">New Upload</a>
 </div>
 
 <?php if (!$results): ?>

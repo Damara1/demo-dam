@@ -224,7 +224,7 @@ require __DIR__ . '/../includes/header.php';
 
     <div class="actions">
         <button class="btn btn-primary" type="submit">Submit Result</button>
-        <a class="btn btn-ghost" href="/agent/index.php">Cancel</a>
+        <a class="btn btn-ghost" href="<?= e(url('/agent/index.php')) ?>">Cancel</a>
     </div>
     <p class="help">Exact submission time will be recorded on the server when you submit.</p>
 </form>

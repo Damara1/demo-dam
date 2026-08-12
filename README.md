@@ -37,7 +37,28 @@ GRANT ALL PRIVILEGES ON election_monitor.* TO 'election'@'localhost'; FLUSH PRIV
 
 Update credentials in `config/database.php` if needed.
 
-### 3. Run
+### 3. Configure DB user (XAMPP)
+
+Edit `config/database.php` if needed:
+
+```php
+define('DB_USER', 'root');
+define('DB_PASS', '');
+```
+
+Asset/CSS paths auto-detect your folder (e.g. `http://localhost/ElectMonitor/`).  
+If CSS still fails, set:
+
+```php
+define('BASE_URL_OVERRIDE', '/ElectMonitor'); // your folder name
+```
+
+### 4. Run
+
+**XAMPP:** copy the project into `htdocs/ElectMonitor` and open  
+`http://localhost/ElectMonitor/`
+
+**PHP built-in server:**
 
 ```bash
 mkdir -p assets/uploads

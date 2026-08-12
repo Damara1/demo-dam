@@ -68,10 +68,10 @@ require __DIR__ . '/../includes/header.php';
         <p class="page-sub">Inspect sheets, GPS checks, and approve or reject submissions.</p>
     </div>
     <div class="actions">
-        <a class="btn btn-ghost btn-sm" href="/admin/results.php">All</a>
-        <a class="btn btn-ghost btn-sm" href="/admin/results.php?status=pending">Pending</a>
-        <a class="btn btn-ghost btn-sm" href="/admin/results.php?status=verified">Verified</a>
-        <a class="btn btn-ghost btn-sm" href="/admin/results.php?status=rejected">Rejected</a>
+        <a class="btn btn-ghost btn-sm" href="<?= e(url('/admin/results.php')) ?>">All</a>
+        <a class="btn btn-ghost btn-sm" href="<?= e(url('/admin/results.php?status=pending')) ?>">Pending</a>
+        <a class="btn btn-ghost btn-sm" href="<?= e(url('/admin/results.php?status=verified')) ?>">Verified</a>
+        <a class="btn btn-ghost btn-sm" href="<?= e(url('/admin/results.php?status=rejected')) ?>">Rejected</a>
     </div>
 </div>
 
@@ -160,7 +160,7 @@ require __DIR__ . '/../includes/header.php';
                     <td><?= $r['location_verified'] ? '<span class="ok">Verified</span>' : '<span class="warn">Check</span>' ?></td>
                     <td><?= e(date('M j, H:i:s', strtotime($r['submitted_at']))) ?></td>
                     <td><?= status_badge($r['status']) ?></td>
-                    <td><a class="btn btn-ghost btn-sm" href="/admin/results.php?id=<?= (int)$r['id'] ?>">Open</a></td>
+                    <td><a class="btn btn-ghost btn-sm" href="<?= e(url('/admin/results.php?id=' . (int)$r['id'])) ?>">Open</a></td>
                 </tr>
             <?php endforeach; ?>
             <?php if (!$results): ?>

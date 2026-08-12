@@ -22,8 +22,8 @@ require __DIR__ . '/includes/header.php';
         <h1><?= e(APP_NAME) ?></h1>
         <p class="lead">Collect polling-unit results, verify agent locations, and watch collation unfold in real time.</p>
         <div class="actions">
-            <a class="btn btn-primary" href="/login.php">Agent / Admin Login</a>
-            <a class="btn btn-ghost" href="/register.php">Register as Field Agent</a>
+            <a class="btn btn-primary" href="<?= e(url('/login.php')) ?>">Agent / Admin Login</a>
+            <a class="btn btn-ghost" href="<?= e(url('/register.php')) ?>">Register as Field Agent</a>
         </div>
     </div>
     <aside class="hero-panel">

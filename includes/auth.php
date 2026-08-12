@@ -86,7 +86,11 @@ function get_flashes(): array
 
 function redirect(string $path): never
 {
-    header('Location: ' . $path);
+    if (preg_match('#^https?://#i', $path)) {
+        header('Location: ' . $path);
+    } else {
+        header('Location: ' . url($path));
+    }
     exit;
 }
 
