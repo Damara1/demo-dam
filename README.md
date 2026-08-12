@@ -75,3 +75,8 @@ includes/       Auth helpers, layout
 - Each polling unit may submit **one** result per election.
 - Candidate votes + rejected votes must equal total votes cast.
 - Final collation promotes verified results to `collated` and locks the election.
+
+## Individual files
+
+See [FILES.md](FILES.md) for the complete list of every file.
+A zip of all files is available at `dist/ElectMonitor-individual-files.zip`.
