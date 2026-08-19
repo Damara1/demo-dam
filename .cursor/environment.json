@@ -1,0 +1,12 @@
+{
+  "name": "demo-dam PHP/MySQL",
+  "install": "sudo apt-get update && sudo DEBIAN_FRONTEND=noninteractive apt-get install -y php-cli php-mysql php-gd php-mbstring php-curl php-xml mariadb-server && sudo install -d -o mysql -g mysql /var/run/mysqld && { [ -d /var/lib/mysql/mysql ] || sudo mariadb-install-db --user=mysql --datadir=/var/lib/mysql; } && printf '[mysqld]\\nskip-name-resolve\\nbind-address=127.0.0.1\\n' | sudo tee /etc/mysql/mariadb.conf.d/99-dev.cnf >/dev/null",
+  "start": "sudo install -d -o mysql -g mysql /var/run/mysqld; sudo mysqladmin ping >/dev/null 2>&1 || sudo service mariadb start || sudo bash -c 'setsid mariadbd-safe --datadir=/var/lib/mysql >/var/log/mariadb-dev.log 2>&1 </dev/null &'; for i in $(seq 1 60); do sudo mysqladmin ping >/dev/null 2>&1 && break; sleep 1; done; sudo mariadb -e \"ALTER USER 'root'@'localhost' IDENTIFIED VIA mysql_native_password USING ''; CREATE USER IF NOT EXISTS 'root'@'127.0.0.1' IDENTIFIED VIA mysql_native_password USING ''; GRANT ALL PRIVILEGES ON *.* TO 'root'@'127.0.0.1' WITH GRANT OPTION; FLUSH PRIVILEGES;\"",
+  "terminals": [
+    {
+      "name": "web",
+      "command": "php -S 0.0.0.0:8080"
+    }
+  ],
+  "ports": [{ "name": "web", "port": 8080 }]
+}
